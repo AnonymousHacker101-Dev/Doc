@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salar King Receiver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .neon-purple { text-shadow: 0 0 20px rgb(167 139 250); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen overflow-x-hidden">
+    <!-- Welcome Modal -->
+    <div id="welcome-modal" class="fixed inset-0 bg-black/95 flex items-center justify-center z-50">
+        <div class="bg-zinc-900 border-2 border-violet-500 rounded-3xl p-12 max-w-lg w-full mx-4 text-center shadow-2xl shadow-violet-600/40">
+            <div class="mx-auto w-24 h-24 bg-gradient-to-br from-violet-500 to-purple-600 rounded-3xl flex items-center justify-center text-6xl mb-8 shadow-inner">👑</div>
+            <h1 class="text-5xl font-bold tracking-tighter neon-purple">This Site Was Made By</h1>
+            <h2 class="text-6xl font-black bg-gradient-to-r from-violet-400 via-purple-400 to-violet-400 bg-clip-text text-transparent">Salar King</h2>
+            <p class="mt-8 text-lg text-zinc-400">Private. Temporary. Zero accounts.<br>Your personal chaos drop from school to home.</p>
+            <button onclick="closeModal()" 
+                    class="mt-10 w-full py-5 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 rounded-3xl font-semibold text-xl transition-all active:scale-95 shadow-lg shadow-violet-500/50">
+                ENTER THE VAULT
+            </button>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-zinc-900/90 backdrop-blur-xl border-b border-zinc-800">
+        <div class="max-w-6xl mx-auto px-8 py-6 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-11 h-11 bg-violet-600 rounded-2xl flex items-center justify-center text-3xl shadow-md">🔗</div>
+                <div>
+                    <span class="text-3xl font-bold tracking-tighter">SALAR RECEIVER</span>
+                    <span class="block text-xs text-violet-400 -mt-1">by Salar King</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="exportData()" class="flex items-center gap-3 px-7 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-3xl transition text-sm font-medium">
+                    📤 Export JSON
+                </button>
+                <label class="flex items-center gap-3 px-7 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-3xl transition text-sm font-medium cursor-pointer">
+                    📥 Import JSON
+                    <input type="file" id="import-input" accept=".json" class="hidden" onchange="importData(event)">
+                </label>
+                <button onclick="clearAll()" class="flex items-center gap-3 px-7 py-3 bg-red-950 hover:bg-red-900 text-red-300 rounded-3xl transition text-sm font-medium">
+                    🗑️ Clear Vault
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-8 py-12">
+        <div class="mb-16">
+            <h1 class="text-6xl font-black tracking-tighter mb-4">Your private receiver</h1>
+            <p class="text-2xl text-zinc-400 max-w-2xl">Add links • notes • files on any computer.<br>Export once. Import at home. No traces left behind.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Add panel -->
+            <div class="lg:col-span-5 space-y-8">
+                <!-- Link -->
+                <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-4xl">🔗</span>
+                        <h2 class="text-2xl font-semibold text-violet-300">Add Link</h2>
+                    </div>
+                    <input id="link-title" type="text" placeholder="Display name (optional)" 
+                           class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-2xl px-6 py-4 outline-none text-lg">
+                    <input id="link-url" type="url" placeholder="https://" 
+                           class="mt-4 w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-2xl px-6 py-4 outline-none text-lg">
+                    <button onclick="addLink()" 
+                            class="mt-6 w-full py-5 bg-violet-600 hover:bg-violet-700 rounded-3xl font-semibold text-xl transition active:scale-95">
+                        ADD TO VAULT
+                    </button>
+                </div>
+
+                <!-- Note -->
+                <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-4xl">📝</span>
+                        <h2 class="text-2xl font-semibold text-violet-300">Add Note</h2>
+                    </div>
+                    <input id="note-title" type="text" placeholder="Note title" 
+                           class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-2xl px-6 py-4 outline-none text-lg">
+                    <textarea id="note-content" rows="5" placeholder="Paste anything..." 
+                              class="mt-4 w-full bg-zinc-950 border border-zinc-700 focus:border-violet-500 rounded-3xl px-6 py-5 outline-none resize-none"></textarea>
+                    <button onclick="addNote()" 
+                            class="mt-6 w-full py-5 bg-violet-600 hover:bg-violet-700 rounded-3xl font-semibold text-xl transition active:scale-95">
+                        SAVE NOTE
+                    </button>
+                </div>
+
+                <!-- File -->
+                <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="text-4xl">📁</span>
+                        <h2 class="text-2xl font-semibold text-violet-300">Upload File</h2>
+                    </div>
+                    <div id="dropzone" 
+                         class="border-2 border-dashed border-violet-500/50 hover:border-violet-400 rounded-3xl h-52 flex flex-col items-center justify-center transition-all cursor-pointer bg-zinc-950">
+                        <span class="text-6xl mb-4">⬆️</span>
+                        <p class="text-xl text-zinc-400">Drop file or</p>
+                        <label class="mt-3 px-8 py-3 bg-violet-600/20 text-violet-400 hover:bg-violet-600/30 rounded-2xl cursor-pointer">
+                            Browse
+                            <input type="file" id="file-input" class="hidden" onchange="handleFile(this)">
+                        </label>
+                    </div>
+                    <p id="file-status" class="text-center text-xs text-violet-400 mt-4 h-5"></p>
+                </div>
+            </div>
+
+            <!-- Vault -->
+            <div class="lg:col-span-7">
+                <div class="flex items-baseline justify-between mb-8">
+                    <h2 class="text-4xl font-semibold flex items-center gap-4">
+                        Vault Contents 
+                        <span id="count" class="text-violet-400 text-2xl font-normal">(0)</span>
+                    </h2>
+                    <p class="text-zinc-500 text-sm">LocalStorage only • 100% private</p>
+                </div>
+                
+                <div id="items" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                
+                <div id="empty" class="hidden text-center py-24">
+                    <div class="text-8xl mb-6 opacity-30">🌌</div>
+                    <p class="text-3xl text-zinc-500">Vault is empty</p>
+                    <p class="text-zinc-600 mt-2">Drop something above</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Note viewer modal -->
+    <div id="note-viewer" class="fixed inset-0 bg-black/95 hidden items-center justify-center z-50">
+        <div class="bg-zinc-900 rounded-3xl max-w-2xl w-full mx-4 overflow-hidden">
+            <div class="px-8 py-6 border-b border-zinc-700 flex justify-between items-center">
+                <h3 id="viewer-title" class="text-2xl font-semibold"></h3>
+                <button onclick="closeNoteViewer()" class="text-3xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            <pre id="viewer-content" class="p-8 bg-zinc-950 text-zinc-300 whitespace-pre-wrap overflow-auto max-h-[60vh] text-base"></pre>
+            <div class="p-8 border-t border-zinc-700 flex justify-end">
+                <button onclick="closeNoteViewer()" 
+                        class="px-10 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-3xl">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+                          </html>
