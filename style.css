@@ -1,0 +1,15 @@
+#dropzone.dragover {
+    background-color: rgb(23 23 23);
+    border-color: rgb(167 139 250);
+    transform: scale(1.02);
+}
+
+.card {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(167 139 250);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+}
